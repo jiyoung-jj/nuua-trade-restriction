@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>거래 제한 시간 대응 기획정의서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 기획정의서. 개조식, 수식어 없이.
+   IDEA: 사내 화면설계서. 흰 바탕, 표 중심, 흐름도 보조.
+   PICTURE: 안별 차단 비교표, 흐름도 3개, 경계 시각 타임라인.
+   COLOUR and TYPE: 흰 바탕·네이비 글자, 차단만 오렌지. Noto Sans KR.
+   LAYOUT: 1단 본문 최대 1080px, 표 열 폭 고정. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#55667c,#9fb2c8);
+--line:light-dark(#dde4ec,#24384f);--card:light-dark(#f5f7fa,#102236);
+--sky:#4fb3e8;--skyf:light-dark(#e8f4fb,#12344d);--org:#ff7a1a;--orgf:light-dark(#fff1e6,#3a2414);--orgt:light-dark(#b84d00,#ffb27a);
+--ok:light-dark(#1f6f4a,#7fd6a8);--okf:light-dark(#e6f5ed,#123326);--tbd:light-dark(#6b4fb8,#c4b2ff);--tbdf:light-dark(#efeafc,#261d40);--nf:light-dark(#eef1f5,#17293d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:40px max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header.band{padding-top:36px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.25;margin:8px 0 20px;letter-spacing:-.01em}
+.meta{font-size:13.5px;color:var(--mute)}
+.meta a{color:inherit}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px}
+h3{font-size:16.5px;margin:28px 0 10px}
+h3:first-of-type{margin-top:6px}
+h2:has(>.no),h3:has(>.no){display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.35em}
+/* 셀 안 여러 줄: 줄마다 블록, 글머리 줄은 본문 시작 위치에 맞춰 내어쓰기 */
+td .ln{display:block}td .ln.hang{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.3em}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55;margin:0}
+@media(min-width:601px){table{table-layout:fixed}}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;background:var(--card);white-space:nowrap;border-top:1px solid var(--line)}
+td.c-label,td.c-id{font-weight:500}td.c-id,th.c-id{white-space:nowrap}
+.c-status .t{display:table;margin:0 0 4px}.c-status .t:last-child{margin-bottom:0}
+figure+table,figure+[data-table]{margin-top:16px}
+[data-table]:empty{min-height:120px;background:var(--card);border-radius:6px}
+td.c,th.c{text-align:center}
+.t{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;white-space:nowrap;line-height:1.75}
+.t+.t{margin-left:4px}
+.t.ok{background:var(--okf);color:var(--ok)}.t.tbd{background:var(--tbdf);color:var(--tbd)}.t.pr{background:var(--skyf);color:light-dark(#0f5c88,#9fd8f6)}
+.cmp{border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px}
+.cmp h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));gap:6px;font-size:14px}
+.grid>div{display:flex;flex-direction:column;justify-content:center;min-height:50px}
+.grid .h{min-height:0;justify-content:flex-end;align-items:center;text-align:center;font-weight:700;font-size:12.5px;color:var(--mute);line-height:1.35;padding:0 2px 4px}
+.grid .rl{font-weight:700;line-height:1.3}
+.grid .rl small{font-weight:500;font-size:12px;color:var(--mute)}
+.cl{border-radius:6px;align-items:center;text-align:center;line-height:1.3;padding:6px 4px}
+.cl.a{background:var(--okf);color:var(--ok)}.cl.b{background:var(--orgf);color:var(--orgt);font-weight:700}.cl.n{background:var(--nf);color:var(--mute)}
+.cl small{font-weight:500;font-size:11.5px;margin-top:2px}
+.rec{margin:12px 0 0;padding:0;font-size:14px;list-style:none}
+.rec li{margin:2px 0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px}
+.rec li b{font-weight:700}.rec li b::after{content:":"}
+.top{display:grid;gap:20px}
+.kv{width:100%}
+nav.scroll{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.navin{display:flex;gap:4px;max-width:1080px;margin:0 auto}
+nav.scroll a{flex:1 0 auto;text-align:center;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px;padding:5px 6px;border-radius:6px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--sky);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:1px solid var(--line)}
+.note{background:var(--card);border-left:3px solid var(--sky);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0 0;font-size:14.5px}
+.note.w{border-color:var(--org)}
+figure{margin:12px 0 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink);max-width:900px}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+.n-fe{fill:var(--bg);stroke:currentColor}.n-nu{fill:var(--skyf);stroke:var(--sky)}.n-bl{fill:var(--orgf);stroke:var(--org)}.n-d{fill:var(--card);stroke:currentColor}.n-t{fill:var(--card);stroke:var(--mute)}
+svg text{fill:currentColor;font-family:"Noto Sans KR",sans-serif}
+.el{fill:var(--mute)}
+code{font-size:.92em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.gap{margin-top:16px}
+footer{color:var(--mute);font-size:13.5px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
+@media(max-width:700px){.grid{grid-template-columns:64px repeat(5,minmax(0,1fr));font-size:12px;gap:4px}.cl{padding:6px 2px}.cl small{font-size:10.5px}.grid .h{font-size:11px}}
+@media(max-width:600px){table{font-size:13.5px}.stack,.stack tbody{display:block}.stack colgroup,.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;font-weight:400}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>거래 제한 시간(23:50~00:10) 대응 기획정의서</h1>
+<div class="top">
+<div class="cmp" role="table" aria-label="안별 단계 차단 비교">
+<h2>차단 범위 비교</h2>
+<div class="grid">
+<div class="h"></div><div class="h">항공편 검색<br>AirShopping</div><div class="h">운임 상세<br>OfferPrice</div><div class="h">정보 입력<br>네이버 화면</div><div class="h">예약 생성<br>OrderCreate</div><div class="h">결제·발권</div>
+<div class="rl">①안<small>누아 권고</small></div><div class="cl a">허용</div><div class="cl b">차단<small>안내 시점</small></div><div class="cl n">진입 불가</div><div class="cl b">차단</div><div class="cl b">차단</div>
+<div class="rl">②안</div><div class="cl a">허용</div><div class="cl a">허용</div><div class="cl a">입력 가능</div><div class="cl b">차단<small>안내 시점</small></div><div class="cl b">차단</div>
+</div>
+<ul class="rec">
+<li><b>①안 권고 사유</b><span>정보 입력 전 안내 → 입력 완료 후 차단 건 감소</span></li>
+<li><b>공통</b><span>누아 요청 도착 시각 기준 판정, 예약 생성·결제·발권 차단</span></li>
+</ul>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+<div class="navin"><a href="#background">배경 및 현황</a><a href="#options">선택안 비교</a><a href="#flow-a">흐름 비교</a></div>
+</nav>
+
+<main>
+<section class="band" id="background"><div class="wrap">
+<h2><span class="no">1.</span><span>배경 및 현황</span></h2>
+<div data-table="background"></div>
+</div></section>
+
+<section class="band" id="options"><div class="wrap">
+<h2><span class="no">2.</span><span>선택안 비교와 근거</span></h2>
+<div data-table="options"></div>
+<ul class="rec">
+<li><b>누아 권고</b><span>①안. 예약자·탑승객 정보를 입력하기 전에 안내 → 입력을 마친 뒤 예약이 막히는 경우 감소</span></li>
+<li><b>두 안 차이</b><span>안내 시점만 다름. 판정 기준과 예약 생성·결제·발권 차단은 동일</span></li>
+<li><b>①안 한계</b><span>23:50 직전 운임을 조회하고 23:50 이후 예약을 요청한 고객은 ①안에서도 예약 요청 단계에서 차단</span></li>
+</ul>
+</div></section>
+
+<section class="band" id="flow-a"><div class="wrap">
+<h2><span class="no">3.</span><span>흐름 비교. 운임 상세 → 예약 생성</span></h2>
+<div class="legend"><span><i style="border-color:currentColor"></i>네이버</span><span><i style="background:var(--skyf);border-color:var(--sky)"></i>누아</span><span><i style="background:var(--orgf);border-color:var(--org)"></i>차단 응답</span><span><i style="border-radius:50%;background:var(--card);border-color:var(--mute)"></i>시작·종료</span></div>
+<figure><div id="fa"></div><figcaption>23:49에 <code>OfferPrice</code>를 완료했더라도 <code>OrderCreate</code> 요청이 23:51에 누아에 도착하면 두 안 모두 차단</figcaption></figure>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+초안 v0.6 · 원문 “[협의] 거래제한 시간 대응안” v11 기준 · 결제·VOID·화면별 처리 기준과 안내 문구는 안 선택 후 별도 공유
+</div></footer>
+
+<script src="../assets/table-render.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls={fe:'n-fe',nu:'n-nu',bl:'n-bl',d:'n-d',t:'n-t'};
+function draw(el,id,W,H,label,N,E){
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  s+=E.map(e=>{
+    const pts=e.p.map(q=>q.join(',')).join(' ');
+    let t='';
+    if(e.l){const [x,y,a]=e.l;t=`<text x="${x}" y="${y}" font-size="12" text-anchor="${a||'middle'}" class="el">${esc(e.t)}</text>`}
+    return `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.4" ${e.na?'':`marker-end="url(#ah-${id})"`}/>${t}`;
+  }).join('');
+  s+=N.map(n=>{
+    const [k,x,y,w,h,txt]=n;let sh;
+    if(k==='grp')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="5 4"/><text x="${x+14}" y="${y+22}" font-size="12.5" font-weight="700">${esc(txt)}</text>`;
+    if(k==='d')sh=`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}" class="n-d" stroke-width="1.4"/>`;
+    else sh=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${k==='t'?h/2:6}" class="${cls[k]}" stroke-width="${k==='bl'?2:1.4}"/>`;
+    const L=txt.split('\n');
+    const left=L.length>1&&k!=='d';
+    const tx=L.map((l,i)=>`<text x="${left?x-w/2+14:x}" y="${y+4+(i-(L.length-1)/2)*16}" font-size="12.5" text-anchor="${left?'start':'middle'}"${k==='bl'?' font-weight="700"':''}>${esc(l)}</text>`).join('');
+    return sh+tx;
+  }).join('');
+  el.innerHTML=s+'</svg>';
+}
+draw(document.getElementById('fa'),'a',860,1050,'운임 상세에서 예약 생성까지의 흐름. ①안은 OfferPrice부터 제한 시간 판정, ②안은 OfferPrice 허용. OrderCreate 판정은 두 안 공통.',[
+ ['grp',20,180,440,390,'①안 · 운임·규정 조회부터 차단'],
+ ['grp',480,180,360,390,'②안 · 예약·결제부터 차단'],
+ ['grp',20,612,820,420,'공통 · OrderCreate에서 제한 시간 판정'],
+ ['t',410,40,260,40,'항공편 검색 (AirShopping)'],
+ ['fe',410,115,260,46,'일정 선택\n운임 상세 요청 (OfferPrice)'],
+ ['d',250,275,240,96,'OfferPrice 도착 시각이\n제한 시간인가?'],
+ ['bl',130,380,200,46,'누아: OfferPrice 차단 응답'],
+ ['fe',130,455,200,46,'운임 상세에서 안내'],
+ ['t',130,527,200,40,'제한 종료 후 재조회'],
+ ['fe',370,380,150,46,'운임·규정 표시'],
+ ['fe',700,280,240,52,'제한 시간 중에도\n운임·규정 표시'],
+ ['fe',460,672,260,46,'예약자·탑승객 정보 입력'],
+ ['fe',460,750,260,46,'예약 요청 (OrderCreate)'],
+ ['d',460,848,260,96,'OrderCreate 도착 시각이\n제한 시간인가?'],
+ ['bl',150,848,200,46,'누아: 예약 생성 차단'],
+ ['fe',150,925,200,46,'예약 요청에서 안내'],
+ ['t',150,1000,200,40,'제한 종료 후 재요청'],
+ ['nu',460,943,260,46,'누아: 예약 생성 (RESERVED)'],
+ ['t',460,1000,260,40,'결제 단계로']
+],[
+ {p:[[410,60],[410,92]]},
+ {p:[[410,138],[410,160]],na:true},
+ {p:[[250,160],[700,160]],na:true},
+ {p:[[250,160],[250,227]]},
+ {p:[[700,160],[700,254]]},
+ {p:[[130,275],[130,357]],t:'예',l:[120,320,'end']},
+ {p:[[130,403],[130,432]]},
+ {p:[[130,478],[130,507]]},
+ {p:[[370,275],[370,357]],t:'아니오',l:[380,320,'start']},
+ {p:[[370,403],[370,592]],na:true},
+ {p:[[700,306],[700,592]],na:true},
+ {p:[[370,592],[700,592]],na:true},
+ {p:[[460,592],[460,649]]},
+ {p:[[460,695],[460,727]]},
+ {p:[[460,773],[460,800]]},
+ {p:[[330,848],[250,848]],t:'예',l:[290,838]},
+ {p:[[150,871],[150,902]]},
+ {p:[[150,948],[150,980]]},
+ {p:[[460,896],[460,920]],t:'아니오',l:[470,912,'start']},
+ {p:[[460,966],[460,980]]}
+]);
+}
+</script>
+</body>
+</html>

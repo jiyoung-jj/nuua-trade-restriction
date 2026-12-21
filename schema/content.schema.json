@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.schema.json",
+  "title": "기획 문서 표 데이터",
+  "description": "문서의 모든 표를 같은 열 규칙으로 렌더링하기 위한 데이터 구조. 열 종류(columns)가 열 폭을 결정하므로, 같은 종류의 열은 문서 전체에서 같은 폭으로 정렬된다.",
+  "type": "object",
+  "required": ["version", "updated", "tables"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "updated": { "type": "string", "format": "date" },
+    "tables": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/$defs/table" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "columnType": {
+      "description": "label: 160px 항목명 / id: 64px 식별자(M1, Q1) / text: 남는 폭을 균등 분배 / status: 136px 상태 배지",
+      "enum": ["label", "id", "text", "status"]
+    },
+    "badge": {
+      "type": "object",
+      "required": ["s", "t"],
+      "properties": {
+        "s": { "description": "ok 확정 · pr 제안 · tbd 미정", "enum": ["ok", "pr", "tbd"] },
+        "t": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "cell": {
+      "description": "문자열(`코드`, 줄바꿈 \\n 지원) 또는 배지 배열",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/badge" } }
+      ]
+    },
+    "table": {
+      "type": "object",
+      "required": ["columns", "head", "rows"],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/columnType" },
+          "description": "첫 열은 label 또는 id, 마지막 열은 status 또는 text"
+        },
+        "head": { "type": "array", "items": { "type": "string" } },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "array", "items": { "$ref": "#/$defs/cell" } }
+        }
+      },
+      "additionalProperties": false,
+      "$comment": "head와 모든 row의 길이는 columns 길이와 같아야 한다. status 열은 배지 배열 또는 '-', 그 밖의 열은 문자열. tests/schema.spec.ts가 검사한다."
+    }
+  }
+}

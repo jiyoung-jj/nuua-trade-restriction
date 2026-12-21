@@ -1,0 +1,18 @@
+{
+  "name": "nuua-trade-restriction",
+  "version": "1.0.0",
+  "description": "외부 파트너에게 전달하는 기획 문서 저장소. HTML 하나로 열리는 형태가 기본입니다.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "serve": "python3 -m http.server 4173 --directory docs"
+  },
+  "author": "",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  },
+  "private": true
+}
