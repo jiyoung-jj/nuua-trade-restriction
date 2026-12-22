@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>거래 제한 시간 대응 기획정의서</title>
+<title>거래제한 시간 (23:50~00:10) 대응안</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -20,7 +20,7 @@
 --ok:light-dark(#1f6f4a,#7fd6a8);--okf:light-dark(#e6f5ed,#123326);--tbd:light-dark(#6b4fb8,#c4b2ff);--tbdf:light-dark(#efeafc,#261d40);--nf:light-dark(#eef1f5,#17293d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 .band{padding:40px max(5vw,16px)}
 .wrap{max-width:1080px;margin:0 auto}
 header.band{padding-top:36px;padding-bottom:32px;border-bottom:1px solid var(--line)}
@@ -57,9 +57,10 @@ td.c,th.c{text-align:center}
 .cl{border-radius:6px;align-items:center;text-align:center;line-height:1.3;padding:6px 4px}
 .cl.a{background:var(--okf);color:var(--ok)}.cl.b{background:var(--orgf);color:var(--orgt);font-weight:700}.cl.n{background:var(--nf);color:var(--mute)}
 .cl small{font-weight:500;font-size:11.5px;margin-top:2px}
-.rec{margin:12px 0 0;padding:0;font-size:14px;list-style:none}
-.rec li{margin:2px 0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px}
+.rec{margin:12px 0 0;padding:0;font-size:14px;list-style:none;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px}
+.rec li{margin:2px 0;display:grid;grid-column:1/-1;grid-template-columns:subgrid}
 .rec li b{font-weight:700}.rec li b::after{content:":"}
+h3.op{margin:24px 0 8px}.dash{margin-top:0;font-size:14.5px}.dash li{margin:4px 0}.dash li b::before{content:"- "}
 .top{display:grid;gap:20px}
 .kv{width:100%}
 nav.scroll{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
@@ -78,9 +79,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .n-fe{fill:var(--bg);stroke:currentColor}.n-nu{fill:var(--skyf);stroke:var(--sky)}.n-bl{fill:var(--orgf);stroke:var(--org)}.n-d{fill:var(--card);stroke:currentColor}.n-t{fill:var(--card);stroke:var(--mute)}
 svg text{fill:currentColor;font-family:"Noto Sans KR",sans-serif}
 .el{fill:var(--mute)}
-code{font-size:.92em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+code{font-size:.92em;overflow-wrap:anywhere}
 .gap{margin-top:16px}
-footer{color:var(--mute);font-size:13.5px}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 @media(max-width:700px){.grid{grid-template-columns:64px repeat(5,minmax(0,1fr));font-size:12px;gap:4px}.cl{padding:6px 2px}.cl small{font-size:10.5px}.grid .h{font-size:11px}}
 @media(max-width:600px){table{font-size:13.5px}.stack,.stack tbody{display:block}.stack colgroup,.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;font-weight:400}.stack td:empty{display:none}}
@@ -90,12 +90,12 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 
 <header class="band">
 <div class="wrap">
-<h1>거래 제한 시간(23:50~00:10) 대응 기획정의서</h1>
+<h1>거래제한 시간 (23:50~00:10) 대응안</h1>
 <div class="top">
 <div class="cmp" role="table" aria-label="안별 단계 차단 비교">
 <h2>차단 범위 비교</h2>
 <div class="grid">
-<div class="h"></div><div class="h">항공편 검색<br>AirShopping</div><div class="h">운임 상세<br>OfferPrice</div><div class="h">정보 입력<br>네이버 화면</div><div class="h">예약 생성<br>OrderCreate</div><div class="h">결제·발권</div>
+<div class="h"></div><div class="h">항공편 검색<br>Air<wbr>Shopping</div><div class="h">운임 상세<br>Offer<wbr>Price</div><div class="h">정보 입력<br>네이버 화면</div><div class="h">예약 생성<br>Order<wbr>Create</div><div class="h">결제·발권</div>
 <div class="rl">①안<small>누아 권고</small></div><div class="cl a">허용</div><div class="cl b">차단<small>안내 시점</small></div><div class="cl n">진입 불가</div><div class="cl b">차단</div><div class="cl b">차단</div>
 <div class="rl">②안</div><div class="cl a">허용</div><div class="cl a">허용</div><div class="cl a">입력 가능</div><div class="cl b">차단<small>안내 시점</small></div><div class="cl b">차단</div>
 </div>
@@ -119,12 +119,13 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 </div></section>
 
 <section class="band" id="options"><div class="wrap">
-<h2><span class="no">2.</span><span>선택안 비교와 근거</span></h2>
+<h2><span class="no">2.</span><span>선택안 비교 및 검토 의견</span></h2>
 <div data-table="options"></div>
-<ul class="rec">
-<li><b>누아 권고</b><span>①안. 예약자·탑승객 정보를 입력하기 전에 안내 → 입력을 마친 뒤 예약이 막히는 경우 감소</span></li>
-<li><b>두 안 차이</b><span>안내 시점만 다름. 판정 기준과 예약 생성·결제·발권 차단은 동일</span></li>
-<li><b>①안 한계</b><span>23:50 직전 운임을 조회하고 23:50 이후 예약을 요청한 고객은 ①안에서도 예약 요청 단계에서 차단</span></li>
+<h3 class="op">누아 검토 의견</h3>
+<ul class="rec dash">
+<li><b>권고안</b><span>①안 — 예약자·탑승객 정보를 입력하기 전에 거래 제한을 안내하여 고객의 불필요한 정보 입력을 줄일 수 있음.</span></li>
+<li><b>두 안의 차이</b><span>운임·규정 조회 단계의 차단 여부에 따라 고객이 진행할 수 있는 범위와 안내 시점이 달라짐. 거래 제한 시간 및 예약 생성·결제·발권 차단 기준은 동일함.</span></li>
+<li><b>①안의 한계</b><span>제한 시간 시작 전(23:50 이전)에 운임·규정 조회를 완료하고, 제한 시간 중 예약을 요청하는 경우 ①안에서도 정보 입력 후 예약 요청 단계에서 차단됨.</span></li>
 </ul>
 </div></section>
 
@@ -134,10 +135,6 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 <figure><div id="fa"></div><figcaption>23:49에 <code>OfferPrice</code>를 완료했더라도 <code>OrderCreate</code> 요청이 23:51에 누아에 도착하면 두 안 모두 차단</figcaption></figure>
 </div></section>
 </main>
-
-<footer class="band"><div class="wrap">
-초안 v0.6 · 원문 “[협의] 거래제한 시간 대응안” v11 기준 · 결제·VOID·화면별 처리 기준과 안내 문구는 안 선택 후 별도 공유
-</div></footer>
 
 <script src="../assets/table-render.js"></script>
 <script>

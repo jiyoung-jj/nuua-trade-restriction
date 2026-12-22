@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 
 const pages = [
   { path: '/', title: '기획 문서' },
-  { path: '/trade-restriction/', title: '거래 제한 시간 대응 기획정의서', svgs: 1 },
+  { path: '/trade-restriction/', title: '거래제한 시간 (23:50~00:10) 대응안', svgs: 1 },
 ];
 
 async function open(page: Page, path: string) {

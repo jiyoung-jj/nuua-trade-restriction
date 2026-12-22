@@ -15,7 +15,7 @@
         const c = document.createElement('code');
         c.textContent = part.slice(1, -1);
         parent.append(c);
-      } else parent.append(part);
+      } else parent.append(part.replace(/(\S)·(?=\S)/g, '$1\u2060·')); // 가운뎃점이 줄 첫머리에 오지 않게 함
     });
   };
 
@@ -74,7 +74,7 @@
       row.forEach((v, i) => {
         const td = tr.insertCell();
         td.className = 'c-' + t.columns[i];
-        td.dataset.l = t.head[i];
+        td.dataset.l = t.head[i].split(' · ')[0]; // 모바일 항목명은 "①안"까지만
         cell(td, v);
       });
     });
