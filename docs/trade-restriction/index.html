@@ -32,7 +32,7 @@ h3{font-size:16.5px;margin:28px 0 10px}
 h3:first-of-type{margin-top:6px}
 h2:has(>.no),h3:has(>.no){display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.35em}
 /* 셀 안 여러 줄: 줄마다 블록, 글머리 줄은 본문 시작 위치에 맞춰 내어쓰기 */
-td .ln{display:block}td .ln.hang{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.3em}
+td .ln{display:block}td .ln:empty{height:1lh}td .ln.hang{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.3em}
 .sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
 ul{margin:0;padding-left:20px}li{margin:4px 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55;margin:0}
@@ -73,7 +73,7 @@ section{border-bottom:1px solid var(--line)}
 .note.w{border-color:var(--org)}
 figure{margin:12px 0 0}
 figure svg{width:100%;height:auto;display:block;color:var(--ink);max-width:900px}
-figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+figcaption{margin-top:14px}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:0}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
 .n-fe{fill:var(--bg);stroke:currentColor}.n-nu{fill:var(--skyf);stroke:var(--sky)}.n-bl{fill:var(--orgf);stroke:var(--org)}.n-d{fill:var(--card);stroke:currentColor}.n-t{fill:var(--card);stroke:var(--mute)}
@@ -123,7 +123,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 <div data-table="options"></div>
 <h3 class="op">누아 검토 의견</h3>
 <ul class="rec dash">
-<li><b>누아 의견</b><span>예약자·탑승객 정보 입력 전에 거래 제한을 안내할 수 있다는 점에서 ①안이 고객 경험 측면에서 더 적절하다고 판단합니다. 다만 ②안도 적용 가능하므로, 네이버의 화면 처리 방식을 고려하여 적용 방향을 결정해 주시면 됩니다.</span></li>
+<li><b>누아 의견</b><span>예약자·탑승객 정보 입력 전에 거래 제한을 안내할 수 있다는 점에서 ①안이 고객 경험 측면에서 더 적절하다고 판단합니다.<br>다만 ②안도 적용 가능하므로, 네이버의 화면 처리 방식을 고려하여 적용 방향 결정 부탁드립니다.</span></li>
 <li><b>공통 적용 기준</b><span>두 안 모두 거래 제한 시간(23:50~00:10)과 예약 생성·결제·발권 차단 기준은 동일하며, 차단 시작 단계와 고객 안내 시점에 차이가 있습니다.</span></li>
 <li><b>참고사항</b><span>23:50 이전에 운임·규정 조회를 완료했더라도 제한 시간 중 예약을 요청하는 경우, 두 안 모두 예약 요청 단계에서 차단됩니다.</span></li>
 </ul>
@@ -132,7 +132,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
 <section class="band" id="flow-a"><div class="wrap">
 <h2><span class="no">3.</span><span>흐름 비교. 운임 상세 → 예약 생성</span></h2>
 <div class="legend"><span><i style="border-color:currentColor"></i>네이버</span><span><i style="background:var(--skyf);border-color:var(--sky)"></i>누아</span><span><i style="background:var(--orgf);border-color:var(--org)"></i>차단 응답</span><span><i style="border-radius:50%;background:var(--card);border-color:var(--mute)"></i>시작·종료</span></div>
-<figure><div id="fa"></div><figcaption>23:49에 <code>OfferPrice</code>를 완료했더라도 <code>OrderCreate</code> 요청이 23:51에 누아에 도착하면 두 안 모두 차단</figcaption></figure>
+<figure><div id="fa"></div><figcaption><ul class="rec dash"><li><b>참고사항</b><span>23:49에 <code>OfferPrice</code>를 완료했더라도 <code>OrderCreate</code> 요청이 23:51에 누아에 도착하면 두 안 모두 차단</span></li></ul></figcaption></figure>
 </div></section>
 </main>
 
