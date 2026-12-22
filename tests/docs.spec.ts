@@ -101,8 +101,8 @@ for (const p of pages) {
         await open(page, p.path);
         const ids = await page.$$eval('nav.scroll a', (as) => as.map((a) => a.getAttribute('href')!.slice(1)));
         const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
-        // 첫 페이지 + 섹션 페이지마다 탭 한 벌
-        expect(pdf.match(/\/Subtype\s*\/Link/g)?.length ?? 0).toBe(ids.length * (ids.length + 1));
+        // 첫 페이지에는 탭 없음, 섹션 페이지마다 탭 한 벌
+        expect(pdf.match(/\/Subtype\s*\/Link/g)?.length ?? 0).toBe(ids.length * ids.length);
         for (const id of ids) expect(pdf, `#${id} 이동 위치`).toMatch(new RegExp(`/Dest\\s*/${id}\\b`));
         expect(pdf.match(/\/Type\s*\/Page\b/g)?.length ?? 0).toBeGreaterThanOrEqual(ids.length + 1);
       });
