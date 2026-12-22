@@ -7,7 +7,7 @@
 | 경로 | 내용 |
 | --- | --- |
 | `docs/index.html` | 문서 목록 |
-| `docs/trade-restriction/index.html` | 거래제한 시간 (23:50~00:10) 대응안 (네이버용), 초안 v0.9. 안 선택 근거만 정리(배경·선택안 비교·흐름 비교) |
+| `docs/trade-restriction/index.html` | 거래제한 시간 (23:50~00:10) 대응안 (네이버용), 초안 v0.10. 안 선택 근거만 정리(배경·선택안 비교·흐름 비교) |
 | `docs/trade-restriction/content.json` | 같은 문서의 표 데이터 2개 |
 | `docs/assets/table-render.js` | 표 데이터 → 표 렌더러 (공통 열 규칙) |
 | `schema/content.schema.json` | 표 데이터 스키마 |
