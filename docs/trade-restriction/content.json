@@ -1,6 +1,6 @@
 {
   "$schema": "../../schema/content.schema.json",
-  "version": "0.7",
+  "version": "0.8",
   "updated": "2026-12-22",
   "tables": {
     "background": {
