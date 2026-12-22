@@ -63,11 +63,6 @@ td.c,th.c{text-align:center}
 h3.op{margin:24px 0 8px}.dash{margin-top:0;font-size:14.5px}.dash li{margin:4px 0}.dash li b::before{content:"- "}
 .top{display:grid;gap:20px}
 .kv{width:100%}
-nav.scroll{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
-.navin{display:flex;gap:4px;max-width:1080px;margin:0 auto}
-nav.scroll a,.pn a{flex:1 0 auto;text-align:center;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px;padding:5px 6px;border-radius:6px;border:1px solid var(--line)}
-nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--sky);outline:none}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 section{border-bottom:1px solid var(--line)}
 .note{background:var(--card);border-left:3px solid var(--sky);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0 0;font-size:14.5px}
 .note.w{border-color:var(--org)}
@@ -81,21 +76,18 @@ svg text{fill:currentColor;font-family:"Noto Sans KR",sans-serif}
 .el{fill:var(--mute)}
 code{font-size:.92em;overflow-wrap:anywhere}
 .gap{margin-top:16px}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px}
+pre,.scroll{overflow-x:auto}
 @media(max-width:700px){.grid{grid-template-columns:64px repeat(5,minmax(0,1fr));font-size:12px;gap:4px}.cl{padding:6px 2px}.cl small{font-size:10.5px}.grid .h{font-size:11px}}
 @media(max-width:600px){table{font-size:13.5px}.stack,.stack tbody{display:block}.stack colgroup,.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12px;font-weight:400}.stack td:empty{display:none}}
-/* PDF·인쇄: 섹션마다 새 페이지, 페이지마다 탭을 넣어 화면과 같이 이동. 흐름도만 세로 용지 */
-.pn{display:none}
+/* PDF·인쇄: 섹션마다 새 페이지, 흐름도만 세로 용지 */
 @page{size:A4 landscape;margin:12mm}
 @page flow{size:A4 portrait;margin:12mm}
 @media print{
 :root,:root[data-theme]{color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .band,header.band{padding:0;border:0}
-nav.scroll{display:none}
 section{border:0;break-before:page}
 #flow-a{page:flow}
-.pn{display:flex;margin:0 0 28px}
 table{font-size:13.5px}
 tr,.rec li,.cmp,figure{break-inside:avoid}
 #flow-a svg{max-height:205mm;margin:0 auto}
@@ -124,10 +116,6 @@ tr,.rec li,.cmp,figure{break-inside:avoid}
 </div>
 </header>
 
-<nav class="scroll" aria-label="섹션">
-<div class="navin"><a href="#background">배경 및 현황</a><a href="#options">선택안 비교</a><a href="#flow-a">흐름 비교</a></div>
-</nav>
-
 <main>
 <section class="band" id="background"><div class="wrap">
 <h2><span class="no">1.</span><span>배경 및 현황</span></h2>
@@ -152,10 +140,6 @@ tr,.rec li,.cmp,figure{break-inside:avoid}
 </div></section>
 </main>
 
-<script>
-// PDF·인쇄용: 섹션 페이지마다 같은 탭을 복사(화면에서는 숨김)
-document.querySelectorAll('main section>.wrap').forEach(w=>{const n=document.querySelector('.navin').cloneNode(true);n.className='navin pn';w.prepend(n)});
-</script>
 <script src="../assets/table-render.js"></script>
 <script>
 {

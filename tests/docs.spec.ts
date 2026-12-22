@@ -73,38 +73,13 @@ for (const p of pages) {
         same(cols.filter((x) => x.last && x.type === 'status').map((x) => x.left), 'status 열 시작 위치');
       });
 
-      test('섹션 탭 줄 양 끝이 본문 폭과 일치', async ({ page }, info) => {
-        test.skip(info.project.name === 'mobile', '모바일은 탭 줄을 가로 스크롤');
-        for (const width of [1280, 1600]) {
-          await page.setViewportSize({ width, height: 800 });
-          await open(page, p.path);
-          const r = await page.evaluate(() => {
-            const as = [...document.querySelectorAll('nav.scroll a')].map((a) => a.getBoundingClientRect());
-            const c = document.querySelector('#background .wrap')!.getBoundingClientRect();
-            return { nl: as[0].left, nr: as[as.length - 1].right, cl: c.left, cr: c.right };
-          });
-          expect(Math.abs(r.nl - r.cl), `${width}px 왼쪽 끝`).toBeLessThanOrEqual(1);
-          expect(Math.abs(r.nr - r.cr), `${width}px 오른쪽 끝`).toBeLessThanOrEqual(1);
-        }
-      });
-
-      test('섹션 링크가 모두 본문을 가리킴', async ({ page }) => {
-        await open(page, p.path);
-        const missing = await page.$$eval('nav.scroll a', (as) =>
-          as.map((a) => a.getAttribute('href')!).filter((h) => !document.querySelector(h)),
-        );
-        expect(missing).toEqual([]);
-      });
-
-      test('PDF에서 페이지마다 탭 링크가 섹션으로 연결', async ({ page }, info) => {
+      test('PDF는 섹션마다 새 페이지', async ({ page }, info) => {
         test.skip(info.project.name === 'mobile', 'PDF는 화면 크기와 무관');
         await open(page, p.path);
-        const ids = await page.$$eval('nav.scroll a', (as) => as.map((a) => a.getAttribute('href')!.slice(1)));
+        const sections = await page.locator('main section').count();
         const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
-        // 첫 페이지에는 탭 없음, 섹션 페이지마다 탭 한 벌
-        expect(pdf.match(/\/Subtype\s*\/Link/g)?.length ?? 0).toBe(ids.length * ids.length);
-        for (const id of ids) expect(pdf, `#${id} 이동 위치`).toMatch(new RegExp(`/Dest\\s*/${id}\\b`));
-        expect(pdf.match(/\/Type\s*\/Page\b/g)?.length ?? 0).toBeGreaterThanOrEqual(ids.length + 1);
+        // 첫 페이지 + 섹션별 한 페이지
+        expect(pdf.match(/\/Type\s*\/Page\b/g)?.length ?? 0).toBe(sections + 1);
       });
 
       test('전체 화면 캡처', async ({ page }, info) => {
