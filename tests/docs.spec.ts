@@ -96,6 +96,17 @@ for (const p of pages) {
         expect(missing).toEqual([]);
       });
 
+      test('PDF에서 페이지마다 탭 링크가 섹션으로 연결', async ({ page }, info) => {
+        test.skip(info.project.name === 'mobile', 'PDF는 화면 크기와 무관');
+        await open(page, p.path);
+        const ids = await page.$$eval('nav.scroll a', (as) => as.map((a) => a.getAttribute('href')!.slice(1)));
+        const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+        // 첫 페이지 + 섹션 페이지마다 탭 한 벌
+        expect(pdf.match(/\/Subtype\s*\/Link/g)?.length ?? 0).toBe(ids.length * (ids.length + 1));
+        for (const id of ids) expect(pdf, `#${id} 이동 위치`).toMatch(new RegExp(`/Dest\\s*/${id}\\b`));
+        expect(pdf.match(/\/Type\s*\/Page\b/g)?.length ?? 0).toBeGreaterThanOrEqual(ids.length + 1);
+      });
+
       test('전체 화면 캡처', async ({ page }, info) => {
         await open(page, p.path);
         await info.attach('full-page', {
